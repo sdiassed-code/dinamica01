@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Case 2: O Apagão de Dados</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1e5d, #3e52b8);
+            color: #ffffff;
+            padding: 40px;
+        }
+        h1 {
+            color: #e60100;
+            font-size: 26px;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        .main-block {
+            display: flex;
+            background-color: #f2f2f2;
+            border-radius: 12px;
+            padding: 20px;
+            color: #1a1e5d;
+        }
+        .video-column {
+            flex: 0 0 20%;
+            padding-right: 20px;
+        }
+        .text-column {
+            flex: 0 0 80%;
+        }
+        .text-column strong {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .text-column p {
+            font-size: 16px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .question {
+            margin-top: 40px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: left;
+        }
+        .card-wrapper {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        .card-column {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+        .card {
+            background-color: #ffffff;
+            color: #1a1e5d;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .card:hover {
+            background-color: #f9dcdc;
+        }
+        .feedback {
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+            background-color: #ffffff;
+            color: #1a1e5d;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .footer {
+            margin-top: 40px;
+            font-size: 16px;
+            background-color: #ffffff;
+            color: #1a1e5d;
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+        }
+        .button {
+            background-color: #e60100;
+            color: #ffffff;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+            display: none;
+            margin-top: 20px;
+        }
+        .button:hover {
+            background-color: #cc0000;
+        }
+    </style>
+</head>
+<body>
+    <h1>Case 2: O Apagão de Dados</h1>
+    <div class="main-block">
+        <div class="video-column">
+            <img src="gif2.gif" alt="O Apagão de Dados" style="width:100%; border-radius: 12px;">
+        </div>
+        <div class="text-column">
+            <strong>Situação</strong>
+            <p>A área de Produção decidiu automatizar a conferência entre ordens de serviço e o saldo de estoque, buscando mais agilidade no processo. Para isso, <b>criaram um script simples</b> que conectava e cruzava dados de três planilhas diferentes.</p>
+            <p>Durante a execução, o script teve um comportamento inesperado: <b>apagou dados</b>, gerando confusão nos saldos de estoque e impactando a rotina do dia.</p>
+            <p>Felizmente, a falha foi detectada <b>ainda no mesmo dia</b>. O time <b>recuperou os dados via backup</b>, redesenhou a lógica do script e documentou o caso como um exemplo para os novos desenvolvedores da operação.</p>
+            <p>Hoje, o erro virou um <b>alerta obrigatório no onboarding técnico</b> da área, se tornando um aprendizado coletivo.</p>
+           </div>
+    </div>
+
+    <div class="question">Quais características de um Erro Inteligente você observa nesse case?</div>
+    <div class="card-wrapper">
+        <div class="card-column">
+            <div class="card" onclick="showFeedback('f1')">Hipótese clara antes de agir</div>
+            <div id="f1" class="feedback">✖️ Não houve definição de hipótese ou critérios de sucesso antes da execução - o time foi direto para o desenvolvimento e execução do script.</div>
+        </div>
+        <div class="card-column">
+            <div class="card" onclick="showFeedback('f2')">Ambiente controlado e seguro</div>
+            <div id="f2" class="feedback">✖️ A automação foi testada diretamente no ambiente real, sem simulação prévia ou controle de risco.</div>
+        </div>
+        <div class="card-column">
+            <div class="card" onclick="showFeedback('f3')">Diagnóstico estruturado após o erro</div>
+            <div id="f3" class="feedback">✔️ O erro foi rapidamente identificado, analisado tecnicamente e solucionado com clareza de causa raiz.</div>
+        </div>
+        <div class="card-column">
+            <div class="card" onclick="showFeedback('f4')">Transformação do erro em aprendizado coletivo</div>
+            <div id="f4" class="feedback">✔️ O case foi documentado e virou parte do onboarding da área, promovendo cultura de aprendizagem e prevenção futura.</div>
+        </div>
+        <div class="card-column">
+            <div class="card" onclick="showFeedback('f5')">Evolução da solução com base no aprendizado</div>
+            <div id="f5" class="feedback">✔️ A lógica do script foi reescrita com base na análise do erro, corrigindo falhas e prevenindo recorrência.</div>
+        </div>
+    </div>
+
+    <div class="footer" id="finalText">
+        <strong>A falha foi bem gerida:</strong> O time reagiu com agilidade, <b>estruturou a análise</b> e <b>transformou o caso em aprendizado coletivo</b>. Mas a ausência de hipótese clara e a execução em ambiente não controlado poderiam ter gerado um impacto maior. O valor só foi preservado porque o <b>time agiu com responsabilidade e cultura de melhoria</b>.<br><br>
+    </div>
+    <a class="button" id="nextButton" href="pagina3.html">CONTINUAR ACELERANDO</a>
+
+    <script>
+        let clicked = new Set();
+        function showFeedback(id) {
+            const el = document.getElementById(id);
+            if (el.style.display !== 'block') {
+                el.style.display = 'block';
+                clicked.add(id);
+            }
+            if (clicked.size === 5) {
+                document.getElementById('finalText').style.display = 'block';
+                document.getElementById('nextButton').style.display = 'inline-block';
+            }
+        }
+    </script>
+</body>
+</html>
